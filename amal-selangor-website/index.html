@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yayasan Amal Malaysia Cawangan Selangor — Berkhidmat Untuk Kemanusiaan</title>
+<meta name="description" content="Yayasan Amal Malaysia Cawangan Selangor (YAMCS) — NGO kebajikan sejak 2001. Infaq Al-Quran, Water4Life, Qurban & Aqiqah, Amal Ambulan, Dapur Rakyat. Daftar sebagai sukarelawan hari ini.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#1d6a34; --green-d:#134a24; --green-l:#e8f3ea;
+  --gold:#d6c24a; --yellow:#f5c400; --red:#c8102e;
+  --ink:#16201a; --muted:#5d6b62; --line:#e3e8e4; --bg:#fbfaf5; --card:#fff;
+  --r:18px; --shadow:0 10px 30px rgba(19,74,36,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:Poppins,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{width:min(1180px,92%);margin-inline:auto}
+section{padding:96px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+.eyebrow::before{content:"";width:28px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--yellow),var(--red))}
+h2.title{font-size:clamp(1.8rem,3.4vw,2.7rem);line-height:1.15;font-weight:800;margin:10px 0 14px;letter-spacing:-.02em}
+.lead{color:var(--muted);max-width:640px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;font-weight:600;transition:.25s;white-space:nowrap}
+.btn-primary{background:var(--yellow);color:var(--green-d);box-shadow:0 8px 20px rgba(245,196,0,.35)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(245,196,0,.5)}
+.btn-green{background:var(--green);color:#fff}
+.btn-green:hover{background:var(--green-d);transform:translateY(-2px)}
+.btn-ghost{border:2px solid rgba(255,255,255,.7);color:#fff}
+.btn-ghost:hover{background:#fff;color:var(--green-d)}
+.btn-outline{border:2px solid var(--green);color:var(--green)}
+.btn-outline:hover{background:var(--green);color:#fff}
+
+/* progress + demo ribbon */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--yellow),var(--red));z-index:200}
+.demo-ribbon{background:var(--green-d);color:#dfe9e1;font-size:.78rem;text-align:center;padding:7px 12px}
+.demo-ribbon b{color:var(--yellow)}
+
+/* NAV */
+header{position:sticky;top:0;z-index:100;background:rgba(251,250,245,.86);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:.3s}
+header.scrolled{border-color:var(--line);box-shadow:0 4px 20px rgba(0,0,0,.05)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:74px;gap:20px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:48px;height:48px;border-radius:50%}
+.brand b{display:block;font-size:.98rem;line-height:1.1;color:var(--green-d)}
+.brand small{font-size:.68rem;letter-spacing:.18em;color:var(--red);font-weight:600}
+.menu{display:flex;gap:4px;align-items:center}
+.menu a{padding:8px 13px;border-radius:999px;font-size:.9rem;font-weight:500;color:#2c3a31;transition:.2s}
+.menu a:hover,.menu a.active{background:var(--green-l);color:var(--green)}
+.nav-cta{display:flex;gap:10px}
+.nav-cta .btn{padding:10px 18px;font-size:.88rem}
+.burger{display:none;width:44px;height:44px;border-radius:12px;background:var(--green-l);align-items:center;justify-content:center}
+.burger span,.burger span::before,.burger span::after{display:block;width:20px;height:2px;background:var(--green-d);position:relative;transition:.3s}
+.burger span::before,.burger span::after{content:"";position:absolute}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+.burger.open span{background:transparent}.burger.open span::before{top:0;transform:rotate(45deg)}.burger.open span::after{top:0;transform:rotate(-45deg)}
+
+/* HERO CAROUSEL */
+.hero{position:relative;height:min(86vh,760px);min-height:560px;overflow:hidden;background:#0d2615;padding:0}
+.slides{display:flex;height:100%;transition:transform .9s cubic-bezier(.7,0,.2,1)}
+.slide{min-width:100%;height:100%;position:relative;overflow:hidden}
+.slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 7s ease-out}
+.slide.active img{transform:scale(1)}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(10,35,18,.92) 0%,rgba(10,35,18,.72) 42%,rgba(10,35,18,.15) 100%)}
+.slide-content{position:absolute;inset:0;z-index:2;display:flex;align-items:center;padding-bottom:110px}
+.slide-content .wrap>div{max-width:620px;color:#fff;opacity:0;transform:translateY(30px);transition:.8s .35s}
+.slide.active .slide-content .wrap>div{opacity:1;transform:none}
+.tag{display:inline-block;background:var(--yellow);color:var(--green-d);font-weight:700;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;padding:6px 14px;border-radius:999px;margin-bottom:18px}
+.slide h1{font-size:clamp(2.1rem,5vw,3.9rem);line-height:1.06;font-weight:800;letter-spacing:-.025em;margin-bottom:18px}
+.slide h1 em{font-style:normal;color:var(--yellow)}
+.slide p{font-size:1.06rem;color:#d7e4da;margin-bottom:30px;max-width:520px}
+.slide .actions{display:flex;flex-wrap:wrap;gap:12px}
+.car-ctrl{position:absolute;z-index:5;bottom:100px;left:0;right:0}
+.car-ctrl .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.dots{display:flex;gap:10px}
+.dot{width:46px;height:5px;border-radius:5px;background:rgba(255,255,255,.3);overflow:hidden;position:relative}
+.dot i{position:absolute;inset:0;width:0;background:var(--yellow)}
+.dot.active i{animation:fill var(--dur,6s) linear forwards}
+.paused .dot.active i{animation-play-state:paused}
+@keyframes fill{to{width:100%}}
+.arrows{display:flex;gap:10px}
+.arrow{width:50px;height:50px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);color:#fff;display:grid;place-items:center;transition:.25s;font-size:1.2rem}
+.arrow:hover{background:var(--yellow);border-color:var(--yellow);color:var(--green-d)}
+.counter-txt{color:#fff;font-weight:600;font-size:.9rem;opacity:.85;min-width:56px}
+
+/* STATS */
+.stats{margin-top:-64px;position:relative;z-index:10;padding:0}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-radius:24px;box-shadow:var(--shadow);overflow:hidden}
+.stat{padding:30px 26px;border-right:1px solid var(--line)}
+.stat:last-child{border:0}
+.stat .num{font-size:2.4rem;font-weight:800;color:var(--green);line-height:1}
+.stat .num sup{font-size:1.2rem;color:var(--red)}
+.stat p{color:var(--muted);font-size:.86rem;margin-top:8px}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center}
+.about-img{position:relative}
+.about-img .main{border-radius:24px;aspect-ratio:4/3.3;object-fit:cover;width:100%;box-shadow:var(--shadow)}
+.about-img .float{position:absolute;bottom:-30px;right:-24px;width:46%;border-radius:18px;border:6px solid var(--bg);box-shadow:var(--shadow);aspect-ratio:1;object-fit:cover}
+.about-img .badge{position:absolute;top:22px;left:-20px;background:var(--green);color:#fff;border-radius:18px;padding:16px 20px;box-shadow:var(--shadow)}
+.about-img .badge b{font-size:2rem;display:block;line-height:1;color:var(--yellow)}
+.about-img .badge span{font-size:.78rem}
+.tabs{display:flex;gap:6px;background:var(--green-l);padding:6px;border-radius:999px;width:max-content;max-width:100%;overflow-x:auto;margin:26px 0 20px}
+.tabs button{padding:9px 18px;border-radius:999px;font-size:.88rem;font-weight:600;color:var(--green);transition:.25s;white-space:nowrap}
+.tabs button.active{background:var(--green);color:#fff;box-shadow:0 4px 12px rgba(29,106,52,.3)}
+.tab-panel{display:none;animation:fadeUp .5s}
+.tab-panel.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.checklist{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
+.checklist li{display:flex;gap:10px;align-items:flex-start;font-size:.95rem}
+.checklist li::before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;background:var(--yellow);color:var(--green-d);font-weight:800;font-size:.75rem;display:grid;place-items:center;margin-top:2px}
+.quote{border-left:4px solid var(--yellow);padding:6px 0 6px 18px;font-size:1.25rem;font-weight:700;color:var(--green-d)}
+
+/* PROGRAMS */
+#program{background:linear-gradient(180deg,#fff, var(--bg))}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:36px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{padding:9px 18px;border-radius:999px;border:1.5px solid var(--line);font-size:.86rem;font-weight:500;background:#fff;transition:.2s}
+.filters button.active,.filters button:hover{border-color:var(--green);background:var(--green);color:#fff}
+.prog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.prog{background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.04);border:1px solid var(--line);display:flex;flex-direction:column;transition:.35s}
+.prog:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.prog.hide{display:none}
+.prog-img{position:relative;aspect-ratio:16/10;overflow:hidden}
+.prog-img img{width:100%;height:100%;object-fit:cover;transition:.6s}
+.prog:hover .prog-img img{transform:scale(1.07)}
+.prog-img .cat{position:absolute;top:14px;left:14px;background:rgba(255,255,255,.95);color:var(--green-d);font-size:.72rem;font-weight:700;padding:5px 12px;border-radius:999px;text-transform:uppercase;letter-spacing:.06em}
+.prog-body{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.prog-body h3{font-size:1.15rem;line-height:1.25}
+.prog-body p{font-size:.9rem;color:var(--muted);flex:1}
+.prog-foot{display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px dashed var(--line);margin-top:4px}
+.price{font-weight:800;color:var(--green);font-size:1.15rem}
+.price small{font-weight:500;color:var(--muted);font-size:.75rem}
+.prog-foot button{font-size:.85rem;font-weight:600;color:var(--green-d);background:var(--yellow);padding:8px 16px;border-radius:999px;transition:.2s}
+.prog-foot button:hover{background:var(--green);color:#fff}
+.mini-services{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
+.mini{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:.88rem;font-weight:500}
+.mini span{font-size:1.5rem}
+
+/* DONATION */
+#derma{background:var(--green-d);color:#fff;position:relative;overflow:hidden}
+#derma::before{content:"";position:absolute;width:600px;height:600px;border-radius:50%;border:80px solid rgba(245,196,0,.07);right:-200px;top:-200px}
+.don-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:start;position:relative}
+#derma .eyebrow{color:var(--yellow)}
+#derma .lead{color:#bfd3c4}
+.calc{background:#fff;color:var(--ink);border-radius:24px;padding:30px;box-shadow:0 30px 60px rgba(0,0,0,.25)}
+.calc label{font-weight:600;font-size:.88rem;display:block;margin-bottom:8px}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:20px}
+.opt{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;text-align:left;transition:.2s}
+.opt b{display:block;font-size:.9rem}
+.opt small{color:var(--muted);font-size:.78rem}
+.opt.active{border-color:var(--green);background:var(--green-l);box-shadow:inset 0 0 0 1px var(--green)}
+.qty{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.qty button{width:42px;height:42px;border-radius:12px;background:var(--green-l);font-size:1.3rem;font-weight:700;color:var(--green)}
+.qty input{width:90px;text-align:center;font:inherit;font-weight:700;font-size:1.1rem;border:1.5px solid var(--line);border-radius:12px;height:42px}
+.custom-amt{display:none;margin-bottom:20px}
+.custom-amt input{width:100%;font:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px}
+.total{display:flex;justify-content:space-between;align-items:center;background:var(--bg);border-radius:16px;padding:18px 20px;margin-bottom:18px}
+.total b{font-size:2rem;color:var(--green);font-weight:800}
+.impact-line{font-size:.88rem;color:var(--green);background:var(--green-l);padding:10px 14px;border-radius:12px;margin-bottom:18px}
+.bank{border:1.5px dashed var(--gold);border-radius:16px;padding:18px;margin-top:6px;display:none}
+.bank.show{display:block;animation:fadeUp .4s}
+.bank .acc{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0}
+.bank .acc b{font-size:1.4rem;letter-spacing:.06em}
+.copy{font-size:.8rem;font-weight:600;padding:7px 12px;border-radius:999px;background:var(--green);color:#fff}
+.don-feature{display:flex;gap:16px;margin-top:22px}
+.don-feature .ic{flex:none;width:48px;height:48px;border-radius:14px;background:rgba(245,196,0,.15);display:grid;place-items:center;font-size:1.4rem}
+.don-feature h4{font-size:1rem}
+.don-feature p{font-size:.88rem;color:#bfd3c4}
+
+/* IMPACT */
+.impact-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:56px;align-items:center}
+.year-switch{display:inline-flex;background:var(--green-l);border-radius:999px;padding:5px;margin:22px 0}
+.year-switch button{padding:9px 22px;border-radius:999px;font-weight:700;color:var(--green)}
+.year-switch button.active{background:var(--green);color:#fff}
+.bars{display:flex;flex-direction:column;gap:18px}
+.bar-row .meta{display:flex;justify-content:space-between;font-size:.9rem;margin-bottom:6px}
+.bar-row .meta b{color:var(--green)}
+.bar{height:14px;background:var(--green-l);border-radius:14px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:14px;background:linear-gradient(90deg,var(--green),#3f9a54);transition:width 1.1s cubic-bezier(.3,.8,.2,1)}
+.bar-row:nth-child(2) .bar i{background:linear-gradient(90deg,#c9a400,var(--yellow))}
+.bar-row:nth-child(3) .bar i{background:linear-gradient(90deg,#9b0c23,var(--red))}
+.map-card{background:#fff;border-radius:24px;padding:28px;box-shadow:var(--shadow)}
+.countries{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:18px}
+.country{border:1px solid var(--line);border-radius:14px;padding:14px;transition:.25s;cursor:default}
+.country:hover{border-color:var(--green);background:var(--green-l)}
+.country .flag{font-size:1.6rem}
+.country b{display:block;font-size:.95rem;margin-top:4px}
+.country small{color:var(--muted);font-size:.78rem}
+
+/* VOLUNTEER */
+#sukarelawan{background:linear-gradient(135deg,var(--green-l),#fff 60%)}
+.vol-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.why{display:grid;gap:14px;margin-top:26px}
+.why div{display:flex;gap:14px;background:#fff;border-radius:16px;padding:16px;border:1px solid var(--line)}
+.why span{font-size:1.5rem;flex:none}
+.why h4{font-size:.98rem}
+.why p{font-size:.86rem;color:var(--muted)}
+.vol-count{display:flex;align-items:center;gap:14px;margin-top:22px;font-size:.9rem;color:var(--muted)}
+.avatars{display:flex}
+.avatars i{width:38px;height:38px;border-radius:50%;border:3px solid #fff;margin-left:-10px;display:grid;place-items:center;font-style:normal;font-weight:700;color:#fff;font-size:.8rem}
+.avatars i:first-child{margin:0}
+.form-card{background:#fff;border-radius:24px;box-shadow:var(--shadow);padding:34px;position:relative}
+.steps{display:flex;gap:8px;margin-bottom:26px}
+.step{flex:1}
+.step .ln{height:5px;border-radius:5px;background:var(--line);overflow:hidden}
+.step .ln i{display:block;height:100%;width:0;background:var(--green);transition:.4s}
+.step.done .ln i,.step.cur .ln i{width:100%}
+.step small{display:block;font-size:.72rem;font-weight:600;color:var(--muted);margin-top:6px}
+.step.cur small{color:var(--green)}
+.fstep{display:none}
+.fstep.active{display:block;animation:fadeUp .4s}
+.fstep h3{font-size:1.25rem;margin-bottom:4px}
+.fstep>p{color:var(--muted);font-size:.88rem;margin-bottom:20px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:.84rem;font-weight:600;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;font:inherit;font-size:.92rem;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;transition:.2s}
+.field input:focus,.field select:focus,.field textarea:focus{outline:0;border-color:var(--green);box-shadow:0 0 0 4px rgba(29,106,52,.12)}
+.field.err input,.field.err select{border-color:var(--red)}
+.field .msg{display:none;color:var(--red);font-size:.76rem;margin-top:4px}
+.field.err .msg{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:9px 14px;border-radius:999px;border:1.5px solid var(--line);font-size:.84rem;font-weight:500;transition:.2s;user-select:none}
+.chip:hover{border-color:var(--green)}
+.chip.on{background:var(--green);border-color:var(--green);color:#fff}
+.chip.on::before{content:"✓ "}
+.chips-err{display:none;color:var(--red);font-size:.76rem;margin-top:6px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.day{aspect-ratio:1;border-radius:12px;border:1.5px solid var(--line);font-weight:600;font-size:.82rem;display:grid;place-items:center}
+.day.on{background:var(--yellow);border-color:var(--yellow);color:var(--green-d)}
+.consent{display:flex;gap:10px;font-size:.82rem;color:var(--muted);align-items:flex-start;margin:6px 0}
+.consent input{margin-top:4px;accent-color:var(--green);width:16px;height:16px;flex:none}
+.form-nav{display:flex;justify-content:space-between;gap:12px;margin-top:22px}
+.review{background:var(--bg);border-radius:16px;padding:18px;font-size:.88rem}
+.review div{display:flex;justify-content:space-between;gap:20px;padding:7px 0;border-bottom:1px solid var(--line)}
+.review div:last-child{border:0}
+.review span{color:var(--muted)}
+.review b{text-align:right;font-weight:600}
+.success{display:none;text-align:center;padding:20px 0}
+.success.active{display:block;animation:fadeUp .5s}
+.success .tick{width:86px;height:86px;border-radius:50%;background:var(--green);color:#fff;font-size:2.6rem;display:grid;place-items:center;margin:0 auto 18px;animation:pop .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.vid{display:inline-block;background:var(--green-l);color:var(--green-d);font-weight:800;letter-spacing:.1em;padding:10px 20px;border-radius:12px;margin:14px 0;font-size:1.1rem}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:24px}
+.confetti i{position:absolute;top:-10px;width:9px;height:14px;border-radius:2px;animation:fall 2.4s ease-in forwards}
+@keyframes fall{to{transform:translateY(720px) rotate(720deg);opacity:0}}
+
+/* EVENTS */
+.ev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.ev{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;display:flex;gap:18px;transition:.3s}
+.ev:hover{box-shadow:var(--shadow);transform:translateY(-4px)}
+.ev .date{flex:none;width:64px;text-align:center;background:var(--green);color:#fff;border-radius:14px;padding:10px 0;height:max-content}
+.ev .date b{display:block;font-size:1.6rem;line-height:1}
+.ev .date small{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--yellow);font-weight:700}
+.ev h4{font-size:1rem;line-height:1.3;margin-bottom:6px}
+.ev p{font-size:.82rem;color:var(--muted)}
+.ev .slots{font-size:.78rem;margin:10px 0 8px}
+.ev .slots .bar{height:6px;margin-top:4px}
+.ev .slots .bar i{width:var(--w)}
+.ev button{font-size:.82rem;font-weight:600;color:var(--green);display:inline-flex;gap:6px}
+.ev button:hover{color:var(--red)}
+
+/* GALLERY */
+#galeri{background:#fff}
+.gallery{columns:4 220px;column-gap:14px}
+.gallery figure{break-inside:avoid;margin-bottom:14px;border-radius:14px;overflow:hidden;position:relative;cursor:zoom-in}
+.gallery img{width:100%;transition:.5s}
+.gallery figure:hover img{transform:scale(1.05)}
+.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;font-size:.8rem;font-weight:500;opacity:0;transition:.3s}
+.gallery figure:hover figcaption{opacity:1}
+.lightbox{position:fixed;inset:0;background:rgba(8,20,12,.94);z-index:300;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:20px}
+.lightbox.open{display:flex;animation:fadeUp .3s}
+.lightbox img{max-height:78vh;max-width:92vw;border-radius:12px}
+.lightbox p{color:#fff;font-size:.9rem}
+.lb-btn{position:absolute;color:#fff;font-size:1.8rem;width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.1)}
+.lb-btn:hover{background:var(--yellow);color:var(--green-d)}
+.lb-close{top:20px;right:20px}.lb-prev{left:20px;top:50%}.lb-next{right:20px;top:50%}
+
+/* LEADERSHIP */
+.lead-grid{display:grid;grid-template-columns:320px 1fr;gap:50px;align-items:center}
+.chair{background:linear-gradient(180deg,var(--green-l),#fff);border-radius:24px;padding:20px 20px 0;text-align:center;overflow:hidden}
+.chair img{margin:0 auto;max-height:340px}
+.msg-box{font-size:1.02rem;color:#33443a}
+.msg-box blockquote{font-size:1.35rem;font-weight:700;color:var(--green-d);line-height:1.4;margin:14px 0 18px;position:relative;padding-left:36px}
+.msg-box blockquote::before{content:"“";position:absolute;left:0;top:-14px;font-size:4rem;color:var(--yellow);line-height:1}
+.sign{margin-top:18px}
+.sign b{display:block}
+.sign small{color:var(--muted)}
+.committee{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:40px}
+.member{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.member .av{width:46px;height:46px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center;font-weight:700;color:#fff;background:var(--green)}
+.member b{font-size:.8rem;display:block;line-height:1.3}
+.member small{font-size:.72rem;color:var(--red);font-weight:600}
+
+/* FAQ */
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
+.acc-item{border-bottom:1px solid var(--line)}
+.acc-q{width:100%;text-align:left;padding:20px 0;font-weight:600;font-size:1rem;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.acc-q i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--green-l);display:grid;place-items:center;font-style:normal;color:var(--green);transition:.3s}
+.acc-item.open .acc-q i{transform:rotate(45deg);background:var(--green);color:#fff}
+.acc-a{max-height:0;overflow:hidden;transition:max-height .4s ease;color:var(--muted);font-size:.92rem}
+.acc-a p{padding-bottom:20px}
+
+/* CONTACT */
+#hubungi{background:var(--green-d);color:#fff}
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:40px}
+#hubungi .eyebrow{color:var(--yellow)}
+.c-item{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.c-item .ic{flex:none;width:46px;height:46px;border-radius:14px;background:rgba(245,196,0,.15);display:grid;place-items:center;font-size:1.2rem}
+.c-item small{color:#9fbaa6;font-size:.78rem;text-transform:uppercase;letter-spacing:.1em}
+.c-item a:hover{color:var(--yellow)}
+.map{border-radius:24px;overflow:hidden;min-height:380px;background:#0f3a1d}
+.map iframe{width:100%;height:100%;min-height:380px;border:0;filter:grayscale(.2)}
+.socials{display:flex;gap:10px;margin-top:24px}
+.socials a{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.08);display:grid;place-items:center;font-weight:700;font-size:.8rem;transition:.2s}
+.socials a:hover{background:var(--yellow);color:var(--green-d)}
+footer{background:#0b2a15;color:#94ad9b;font-size:.82rem;padding:26px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer b{color:#fff}
+
+/* FLOATING */
+.wa{position:fixed;right:22px;bottom:22px;z-index:150;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 25px rgba(37,211,102,.45);transition:.3s}
+.wa:hover{transform:scale(1.08)}
+.wa::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;animation:ring 2s infinite}
+@keyframes ring{to{transform:scale(1.6);opacity:0}}
+.wa svg{width:30px;height:30px;fill:#fff}
+.totop{position:fixed;right:30px;bottom:96px;z-index:150;width:44px;height:44px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;opacity:0;pointer-events:none;transition:.3s}
+.totop.show{opacity:1;pointer-events:auto}
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:12px 22px;border-radius:999px;font-size:.88rem;z-index:400;transition:.4s}
+.toast.show{transform:translate(-50%,0)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+
+/* RESPONSIVE */
+@media (max-width:1080px){
+  .menu{position:fixed;inset:74px 0 auto 0;flex-direction:column;align-items:stretch;background:#fff;padding:16px 4%;gap:2px;box-shadow:0 20px 30px rgba(0,0,0,.08);transform:translateY(-130%);transition:.4s;z-index:-1}
+  .menu.open{transform:none}
+  .menu a{padding:13px 16px}
+  .burger{display:flex}
+  .nav-cta .btn-outline{display:none}
+  .committee{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:900px){
+  section{padding:72px 0}
+  .about-grid,.don-grid,.impact-grid,.vol-grid,.lead-grid,.faq-grid,.contact-grid{grid-template-columns:1fr;gap:40px}
+  .prog-grid,.ev-grid{grid-template-columns:1fr 1fr}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .stat:nth-child(2){border-right:0}
+  .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .mini-services{grid-template-columns:1fr 1fr}
+  .about-img .badge{left:10px}
+  .about-img .float{right:10px}
+  .lead-grid .chair{max-width:320px}
+}
+@media (max-width:600px){
+  .nav-cta .btn-primary{display:none}
+  .brand b{font-size:.86rem}
+  .prog-grid,.ev-grid,.row,.checklist{grid-template-columns:1fr}
+  .opts{grid-template-columns:1fr}
+  .hero{min-height:600px}
+  .slide::after{background:linear-gradient(180deg,rgba(10,35,18,.55),rgba(10,35,18,.92) 65%)}
+  .slide-content{align-items:flex-end;padding-bottom:90px}
+  .slide h1{font-size:2rem}.slide p{font-size:.92rem;margin-bottom:20px}.slide .btn{padding:12px 20px;font-size:.9rem}
+  .car-ctrl{bottom:60px}.demo-ribbon{font-size:.7rem}
+  .arrows,.counter-txt{display:none}
+  .stat{padding:22px 18px}
+  .stat .num{font-size:1.9rem}
+  .form-card,.calc{padding:22px}
+  .committee{grid-template-columns:1fr 1fr}
+  .step small{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div class="demo-ribbon">Cadangan reka bentuk — <b>prototaip demo</b>. Borang & pengiraan berfungsi di pelayar sahaja; tiada data dihantar ke pelayan.</div>
+
+<header id="top">
+  <div class="wrap nav">
+    <a href="#utama" class="brand">
+      <img src="img/logo.jpg" alt="Logo Yayasan Amal Malaysia">
+      <div><b>Yayasan Amal Malaysia</b><small>CAWANGAN SELANGOR</small></div>
+    </a>
+    <nav class="menu" id="menu">
+      <a href="#utama">Utama</a>
+      <a href="#tentang">Tentang</a>
+      <a href="#program">Program</a>
+      <a href="#impak">Impak</a>
+      <a href="#aktiviti">Aktiviti</a>
+      <a href="#galeri">Galeri</a>
+      <a href="#hubungi">Hubungi</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#sukarelawan" class="btn btn-outline">Jadi Sukarelawan</a>
+      <a href="#derma" class="btn btn-primary">♥ Derma</a>
+      <button class="burger" id="burger" aria-label="Menu"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO CAROUSEL -->
+<section class="hero" id="utama" aria-roledescription="carousel">
+  <div class="slides" id="slides">
+    <div class="slide active">
+      <img src="img/hero-pejabat.jpg" alt="Sukarelawan YAMCS di hadapan pejabat Shah Alam">
+      <div class="slide-content"><div class="wrap"><div>
+        <span class="tag">Sejak 2001</span>
+        <h1>Berkhidmat Untuk Kemanusiaan, <em>Beramal Kerana Allah</em></h1>
+        <p>Lebih dua dekad menghimpunkan sukarelawan dan penderma Selangor untuk misi kebajikan, dakwah, pendidikan dan kemanusiaan.</p>
+        <div class="actions"><a href="#sukarelawan" class="btn btn-primary">Daftar Sukarelawan →</a><a href="#tentang" class="btn btn-ghost">Kenali Kami</a></div>
+      </div></div></div>
+    </div>
+    <div class="slide">
+      <img src="img/w4l-3.jpg" alt="Telaga tiub Water4Life di Bangladesh">
+      <div class="slide-content"><div class="wrap"><div>
+        <span class="tag">Amal Water4Life</span>
+        <h1>Setitis Air, <em>Sejuta Harapan</em></h1>
+        <p>17 telaga tiub telah dibina di Kemboja dan kem pelarian Rohingya, Bangladesh (2024–2025). Satu lot hanya RM150.</p>
+        <div class="actions"><a href="#derma" class="btn btn-primary" data-pick="telaga">Infaq Telaga →</a><a href="#impak" class="btn btn-ghost">Lihat Laporan</a></div>
+      </div></div></div>
+    </div>
+    <div class="slide">
+      <img src="img/quran-1.jpg" alt="Penyerahan Al-Quran di Uganda">
+      <div class="slide-content"><div class="wrap"><div>
+        <span class="tag">Kempen 1 Juta Al-Quran</span>
+        <h1>RM30 Untuk <em>Senaskah Al-Quran</em></h1>
+        <p>1,243 naskhah telah sampai ke Afghanistan, Uganda dan Selatan Myanmar. Pahala yang mengalir setiap kali ia dibaca.</p>
+        <div class="actions"><a href="#derma" class="btn btn-primary" data-pick="quran">Infaq Al-Quran →</a><a href="#program" class="btn btn-ghost">Semua Program</a></div>
+      </div></div></div>
+    </div>
+    <div class="slide">
+      <img src="img/qurban-3.jpg" alt="Ibadah qurban di Kemboja">
+      <div class="slide-content"><div class="wrap"><div>
+        <span class="tag">Qurban & Aqiqah</span>
+        <h1>Qurban Merentas <em>Benua</em></h1>
+        <p>Uganda dari RM380 sebahagian lembu, Kemboja RM450. Ansuran serendah RM50 sebulan.</p>
+        <div class="actions"><a href="#derma" class="btn btn-primary" data-pick="lembu-ug">Tempah Bahagian →</a><a href="#galeri" class="btn btn-ghost">Galeri Misi</a></div>
+      </div></div></div>
+    </div>
+    <div class="slide">
+      <img src="img/outreach-4.jpg" alt="Program Ziarah Mahabbah">
+      <div class="slide-content"><div class="wrap"><div>
+        <span class="tag">Sertai Kami</span>
+        <h1>Tangan Anda <em>Diperlukan</em></h1>
+        <p>Dapur Rakyat, bantuan banjir, derma darah, ziarah mahabbah — pilih bidang yang sesuai dengan masa dan kemahiran anda.</p>
+        <div class="actions"><a href="#sukarelawan" class="btn btn-primary">Saya Mahu Bantu →</a><a href="#aktiviti" class="btn btn-ghost">Aktiviti Akan Datang</a></div>
+      </div></div></div>
+    </div>
+  </div>
+  <div class="car-ctrl">
+    <div class="wrap">
+      <div class="dots" id="dots"></div>
+      <div style="display:flex;align-items:center;gap:16px">
+        <span class="counter-txt" id="ctr">01 / 05</span>
+        <div class="arrows">
+          <button class="arrow" id="prev" aria-label="Sebelum">←</button>
+          <button class="arrow" id="next" aria-label="Seterusnya">→</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="wrap">
+    <div class="stats-grid reveal">
+      <div class="stat"><div class="num"><span data-count="24">0</span><sup>+</sup></div><p>Tahun berkhidmat (sejak 30 Mei 2001)</p></div>
+      <div class="stat"><div class="num"><span data-count="1243">0</span></div><p>Naskhah Al-Quran diinfaqkan (2024–2025)</p></div>
+      <div class="stat"><div class="num"><span data-count="90">0</span></div><p>Ekor haiwan qurban & aqiqah (2024–2025)</p></div>
+      <div class="stat"><div class="num"><span data-count="5">0</span></div><p>Negara misi: Uganda, Kemboja, Bangladesh, Afghanistan, Myanmar</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="tentang">
+  <div class="wrap about-grid">
+    <div class="about-img reveal">
+      <img class="main" src="img/hero-ahli.jpg" alt="Ahli jawatankuasa YAMCS">
+      <img class="float" src="img/mesyuarat.jpg" alt="Mesyuarat jawatankuasa">
+      <div class="badge"><b>PPM</b><span>014-30052001-000004</span></div>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">Tentang YAMCS</span>
+      <h2 class="title">Jambatan amal yang membawa manfaat dunia dan akhirat</h2>
+      <p class="lead">Yayasan Amal Malaysia Cawangan Selangor ialah NGO berdaftar di bawah ROS dan cawangan kepada Yayasan Amal Malaysia, yang ditubuhkan pada 30 Mei 2001. Kami menggerakkan kerja kebajikan sebagai dakwah <i>bil-hal</i> — di Selangor, di pedalaman tanah air dan di luar negara.</p>
+      <div class="tabs" role="tablist">
+        <button class="active" data-tab="visi">Visi & Misi</button>
+        <button data-tab="nilai">Nilai Teras</button>
+        <button data-tab="budaya">Budaya Kerja</button>
+      </div>
+      <div class="tab-panel active" id="tab-visi">
+        <p class="quote">NGO pilihan utama di Negeri Selangor menjelang 2030.</p>
+        <ul class="checklist" style="margin-top:18px;grid-template-columns:1fr">
+          <li>Berkhidmat secara sukarela membangun ummah melalui pendidikan, kebajikan, kesihatan, kemanusiaan dan kemasyarakatan.</li>
+          <li>Melahirkan ahli dan sukarelawan terlatih yang menghayati nilai teras Yayasan Amal Malaysia.</li>
+        </ul>
+      </div>
+      <div class="tab-panel" id="tab-nilai">
+        <ul class="checklist">
+          <li>Berilmu, Beriman dan Beramal</li><li>Berakhlak Mulia</li>
+          <li>Berprinsip dan Berdisiplin</li><li>Berkemahiran dan Berketerampilan</li>
+          <li>Berkasih sayang, jujur & hormat-menghormati</li><li>Beramal kerana Allah</li>
+        </ul>
+      </div>
+      <div class="tab-panel" id="tab-budaya">
+        <ul class="checklist">
+          <li>Kita “SATU”</li><li>Proaktif dan Profesional</li>
+          <li>Berintegriti</li><li>Berinovasi</li>
+          <li>Beramal Jariah</li><li>Berkolaborasi dan Berukhuwah</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section id="program">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow">Program & Perkhidmatan</span><h2 class="title">Pilih amal anda</h2><p class="lead">Setiap program diurus oleh unit khusus dengan PIC yang bertanggungjawab — dari infaq luar negara hingga khidmat ambulans di Selangor.</p></div>
+      <div class="filters" id="filters">
+        <button class="active" data-f="all">Semua</button>
+        <button data-f="infaq">Infaq</button>
+        <button data-f="kemanusiaan">Kemanusiaan</button>
+        <button data-f="komuniti">Komuniti</button>
+        <button data-f="pendidikan">Pendidikan</button>
+      </div>
+    </div>
+    <div class="prog-grid" id="progGrid">
+      <article class="prog reveal" data-cat="infaq pendidikan">
+        <div class="prog-img"><img src="img/quran-2.jpg" alt="Infaq Al-Quran"><span class="cat">Infaq</span></div>
+        <div class="prog-body"><h3>Infaq Al-Quran</h3><p>Kempen 1 Juta Al-Quran ke Afrika, Afghanistan, Kemboja dan Myanmar. Rujukan: SumbanganQuran.</p>
+        <div class="prog-foot"><span class="price">RM30 <small>/ naskhah</small></span><button data-pick="quran">Infaq</button></div></div>
+      </article>
+      <article class="prog reveal" data-cat="infaq kemanusiaan">
+        <div class="prog-img"><img src="img/w4l-4.jpg" alt="Water4Life"><span class="cat">Water4Life</span></div>
+        <div class="prog-body"><h3>Telaga Tiub Water4Life</h3><p>Air bersih untuk kampung dan kem pelarian di Bangladesh & Kemboja. RM1,500 untuk sebuah telaga penuh.</p>
+        <div class="prog-foot"><span class="price">RM150 <small>/ lot</small></span><button data-pick="telaga">Infaq</button></div></div>
+      </article>
+      <article class="prog reveal" data-cat="infaq kemanusiaan">
+        <div class="prog-img"><img src="img/qurban-1.jpg" alt="Qurban Uganda"><span class="cat">Ibadah</span></div>
+        <div class="prog-body"><h3>Qurban & Aqiqah</h3><p>Uganda RM380 (lembu) / RM490 (kambing), Kemboja RM450. Ansuran RM50 sebulan, maksimum 6 bayaran.</p>
+        <div class="prog-foot"><span class="price">RM380 <small>/ bahagian</small></span><button data-pick="lembu-ug">Tempah</button></div></div>
+      </article>
+      <article class="prog reveal" data-cat="kemanusiaan komuniti">
+        <div class="prog-img"><img src="img/ambulans-2.jpg" alt="Amal Ambulan"><span class="cat">Kesihatan</span></div>
+        <div class="prog-body"><h3>Amal Ambulan</h3><p>Rumah ↔ hospital/klinik, temujanji doktor, pindahan antara hospital & standby majlis. Hotline 010-514 6790.</p>
+        <div class="prog-foot"><span class="price">Hotline</span><button onclick="location.href='tel:+60105146790'">Hubungi</button></div></div>
+      </article>
+      <article class="prog reveal" data-cat="komuniti kemanusiaan">
+        <div class="prog-img"><img src="img/outreach-1.jpg" alt="Dapur Rakyat & Relief"><span class="cat">Bencana</span></div>
+        <div class="prog-body"><h3>Dapur Rakyat & Relief Bencana</h3><p>Disaster Management Division — dapur bergerak dan bantuan kecemasan untuk mangsa banjir dan bencana.</p>
+        <div class="prog-foot"><span class="price">Sukarelawan</span><button data-vol="Dapur Rakyat">Sertai</button></div></div>
+      </article>
+      <article class="prog reveal" data-cat="komuniti">
+        <div class="prog-img"><img src="img/anugerah-2.jpg" alt="Derma darah"><span class="cat">Kesihatan</span></div>
+        <div class="prog-body"><h3>Kempen Derma Darah</h3><p>Penerima Sijil Penghargaan KKM — Penganjur Kempen Derma Darah Paling Komited, Hari Penderma Darah Sedunia.</p>
+        <div class="prog-foot"><span class="price">Sukarelawan</span><button data-vol="Derma Darah">Sertai</button></div></div>
+      </article>
+      <article class="prog reveal" data-cat="pendidikan komuniti">
+        <div class="prog-img"><img src="img/tadika.jpg" alt="Tadika Amal & Amalnita"><span class="cat">Pendidikan</span></div>
+        <div class="prog-body"><h3>Tadika Amal, TVET & Amalnita</h3><p>Division Human & Talent — pendidikan awal, latihan teknikal & vokasional, serta pemerkasaan wanita.</p>
+        <div class="prog-foot"><span class="price">Sukarelawan</span><button data-vol="Pendidikan & TVET">Sertai</button></div></div>
+      </article>
+      <article class="prog reveal" data-cat="komuniti">
+        <div class="prog-img"><img src="img/outreach-2.jpg" alt="Ziarah Mahabbah"><span class="cat">Outreach</span></div>
+        <div class="prog-body"><h3>Ziarah Mahabbah, Surau & Masjid</h3><p>Division Outreach — menziarahi asnaf, komuniti Orang Asli dan pedalaman, serta menyokong institusi masjid.</p>
+        <div class="prog-foot"><span class="price">Sukarelawan</span><button data-vol="Ziarah Mahabbah">Sertai</button></div></div>
+      </article>
+      <article class="prog reveal" data-cat="infaq komuniti">
+        <div class="prog-img"><img src="img/ambulans.jpg" alt="Infaq lampu solar dan katil hospital"><span class="cat">Infaq</span></div>
+        <div class="prog-body"><h3>Lampu Solar, Katil Hospital & Penapis Air</h3><p>Wakaf peralatan untuk komuniti dan pesakit — lampu jalan solar, katil hospital, mesin air bertapis.</p>
+        <div class="prog-foot"><span class="price">RM30 <small>/ lampu solar</small></span><button data-pick="solar">Infaq</button></div></div>
+      </article>
+    </div>
+    <div class="mini-services reveal">
+      <div class="mini"><span>🧺</span>Bakul Makanan & Infaq Jumaat</div>
+      <div class="mini"><span>🕋</span>Umrah & Ziarah</div>
+      <div class="mini"><span>🎓</span>Khidmat Bimbingan & Latihan</div>
+      <div class="mini"><span>🕌</span>Kempen Pusat Islam Luar Negara</div>
+    </div>
+  </div>
+</section>
+
+<!-- DONATION -->
+<section id="derma">
+  <div class="wrap don-grid">
+    <div class="reveal">
+      <span class="eyebrow">Derma Sekarang</span>
+      <h2 class="title">Kira impak sumbangan anda</h2>
+      <p class="lead">Pilih program, tetapkan kuantiti, dan lihat secara langsung apa yang sumbangan anda capai. Pindahan terus ke akaun rasmi Maybank yayasan.</p>
+      <div class="don-feature"><div class="ic">🔒</div><div><h4>Akaun rasmi sahaja</h4><p>Maybank 5621 0622 2825 — Yayasan Amal Malaysia Cawangan Selangor. Jangan pindah ke akaun peribadi.</p></div></div>
+      <div class="don-feature"><div class="ic">🧾</div><div><h4>Rujukan jelas</h4><p>Setiap program ada kod rujukan tersendiri supaya dana diagihkan tepat mengikut niat penderma.</p></div></div>
+      <div class="don-feature"><div class="ic">📸</div><div><h4>Laporan bergambar</h4><p>Penderma qurban & telaga menerima bukti pelaksanaan — banner nama di lokasi misi.</p></div></div>
+    </div>
+    <div class="calc reveal" id="calc">
+      <label>1. Pilih program</label>
+      <div class="opts" id="opts"></div>
+      <div id="qtyWrap">
+        <label>2. Kuantiti</label>
+        <div class="qty"><button id="minus" aria-label="Kurang">−</button><input id="qty" type="number" min="1" value="1" aria-label="Kuantiti"><button id="plus" aria-label="Tambah">+</button></div>
+      </div>
+      <div class="custom-amt" id="customWrap">
+        <label for="custom">2. Jumlah (RM)</label>
+        <input id="custom" type="number" min="1" value="50">
+      </div>
+      <div class="impact-line" id="impact"></div>
+      <div class="total"><span>Jumlah sumbangan</span><b id="total">RM30</b></div>
+      <button class="btn btn-green" style="width:100%;justify-content:center" id="donBtn">Teruskan Sumbangan →</button>
+      <div class="bank" id="bank">
+        <small style="color:var(--muted)">Pindahan ke akaun:</small>
+        <div class="acc"><div><b>5621 0622 2825</b><br><small>Maybank · Yayasan Amal Malaysia Cawangan Selangor</small></div><button class="copy" id="copyAcc">Salin</button></div>
+        <div class="acc"><div><small style="color:var(--muted)">Rujukan</small><br><b style="font-size:1rem" id="ref">SumbanganQuran</b></div><button class="copy" id="copyRef">Salin</button></div>
+        <a class="btn btn-primary" style="width:100%;justify-content:center;margin-top:10px" id="waReceipt" target="_blank" rel="noopener">Hantar resit melalui WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section id="impak">
+  <div class="wrap impact-grid">
+    <div class="reveal">
+      <span class="eyebrow">Laporan Impak</span>
+      <h2 class="title">Telus. Terukur. Tersampai.</h2>
+      <p class="lead">Data ringkas Ibadah Qurban & Aqiqah, Infaq Al-Quran dan Infaq Telaga daripada laporan tahunan YAMCS.</p>
+      <div class="year-switch"><button class="active" data-y="2025">2025</button><button data-y="2024">2024</button><button data-y="all">Jumlah</button></div>
+      <div class="bars" id="bars"></div>
+    </div>
+    <div class="map-card reveal">
+      <h3 style="font-size:1.2rem">Pelibatan luar negara</h3>
+      <p style="color:var(--muted);font-size:.9rem">Klik/hover negara untuk perincian.</p>
+      <div class="countries">
+        <div class="country"><div class="flag">🇺🇬</div><b>Uganda</b><small>Qurban, aqiqah & 329 naskhah Al-Quran</small></div>
+        <div class="country"><div class="flag">🇧🇩</div><b>Bangladesh</b><small>14 telaga, termasuk kem pelarian Rohingya</small></div>
+        <div class="country"><div class="flag">🇰🇭</div><b>Kemboja</b><small>3 ekor lembu qurban & 3 telaga (2024)</small></div>
+        <div class="country"><div class="flag">🇦🇫</div><b>Afghanistan</b><small>400 naskhah Al-Quran (2024)</small></div>
+        <div class="country"><div class="flag">🇲🇲</div><b>Selatan Myanmar</b><small>450 naskhah Al-Quran (2025)</small></div>
+        <div class="country"><div class="flag">🇲🇾</div><b>Malaysia</b><small>Pedalaman Sabah, Sarawak & perkampungan Orang Asli</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VOLUNTEER -->
+<section id="sukarelawan">
+  <div class="wrap vol-grid">
+    <div class="reveal">
+      <span class="eyebrow">Pendaftaran Sukarelawan</span>
+      <h2 class="title">Jadi sebahagian daripada Keluarga AMAL</h2>
+      <p class="lead">Daftar dalam 2 minit. Pasukan kami akan menghubungi anda untuk sesi taaruf dan latihan relawan.</p>
+      <div class="why">
+        <div><span>🎓</span><div><h4>Latihan relawan bertauliah</h4><p>Pertolongan cemas, pengurusan bencana & operasi Dapur Rakyat oleh Unit Latihan Relawan.</p></div></div>
+        <div><span>🌍</span><div><h4>Peluang misi luar negara</h4><p>Sertai misi qurban, Water4Life dan Infaq Al-Quran di Uganda, Bangladesh dan Kemboja.</p></div></div>
+        <div><span>🤝</span><div><h4>Fleksibel ikut masa anda</h4><p>Pilih hari dan bidang. Hujung minggu sahaja? Tiada masalah.</p></div></div>
+      </div>
+      <div class="vol-count">
+        <div class="avatars"><i style="background:#1d6a34">AH</i><i style="background:#c8102e">NS</i><i style="background:#c9a400">MR</i><i style="background:#134a24">+</i></div>
+        <span><b id="volNum" style="color:var(--green)">3,000+</b> sukarelawan berdaftar di seluruh Amal Malaysia</span>
+      </div>
+    </div>
+
+    <div class="form-card reveal" id="formCard">
+      <div class="confetti" id="confetti"></div>
+      <div class="steps" id="steps">
+        <div class="step cur"><div class="ln"><i></i></div><small>Maklumat Diri</small></div>
+        <div class="step"><div class="ln"><i></i></div><small>Minat & Kemahiran</small></div>
+        <div class="step"><div class="ln"><i></i></div><small>Ketersediaan</small></div>
+        <div class="step"><div class="ln"><i></i></div><small>Semak & Hantar</small></div>
+      </div>
+      <form id="volForm" novalidate>
+        <div class="fstep active" data-step="0">
+          <h3>Maklumat diri</h3><p>Maklumat anda dilindungi di bawah Akta Perlindungan Data Peribadi 2010.</p>
+          <div class="field"><label for="nama">Nama penuh (seperti dalam MyKad)</label><input id="nama" name="nama" required><div class="msg">Sila isi nama penuh.</div></div>
+          <div class="row">
+            <div class="field"><label for="ic">No. MyKad</label><input id="ic" name="ic" placeholder="900101-10-1234" maxlength="14" required><div class="msg">Format: 900101-10-1234</div></div>
+            <div class="field"><label for="tel">No. telefon</label><input id="tel" name="tel" placeholder="012-345 6789" required><div class="msg">Nombor telefon tidak sah.</div></div>
+          </div>
+          <div class="row">
+            <div class="field"><label for="emel">E-mel</label><input id="emel" name="emel" type="email" placeholder="nama@contoh.com" required><div class="msg">E-mel tidak sah.</div></div>
+            <div class="field"><label for="daerah">Daerah</label>
+              <select id="daerah" name="daerah" required><option value="">— Pilih —</option><option>Petaling</option><option>Klang</option><option>Gombak</option><option>Hulu Langat</option><option>Sepang</option><option>Kuala Langat</option><option>Kuala Selangor</option><option>Hulu Selangor</option><option>Sabak Bernam</option><option>Luar Selangor</option></select>
+              <div class="msg">Sila pilih daerah.</div></div>
+          </div>
+        </div>
+
+        <div class="fstep" data-step="1">
+          <h3>Bidang yang diminati</h3><p>Pilih sekurang-kurangnya satu. Anda boleh pilih lebih.</p>
+          <div class="chips" id="chipsMinat">
+            <span class="chip">Dapur Rakyat</span><span class="chip">Relief Bencana</span><span class="chip">Amal Ambulan</span><span class="chip">Derma Darah</span><span class="chip">Water4Life</span><span class="chip">Ziarah Mahabbah</span><span class="chip">Pendidikan & TVET</span><span class="chip">Amalnita</span><span class="chip">Media & Fundraising</span><span class="chip">Misi Luar Negara</span><span class="chip">Qurban & Aqiqah</span>
+          </div>
+          <div class="chips-err" id="minatErr">Pilih sekurang-kurangnya satu bidang.</div>
+          <div class="field" style="margin-top:20px"><label for="kemahiran">Kemahiran khusus (pilihan)</label>
+            <select id="kemahiran" name="kemahiran"><option value="">— Tiada / Lain-lain —</option><option>Perubatan / Kejururawatan</option><option>Pertolongan Cemas</option><option>Memandu (Lesen D/E/GDL)</option><option>Memasak</option><option>Fotografi / Video</option><option>Reka Grafik / Media Sosial</option><option>Mengajar / Kaunseling</option><option>Teknikal / Pembinaan</option><option>IT</option></select></div>
+          <div class="field"><label for="saiz">Saiz baju relawan</label>
+            <select id="saiz" name="saiz"><option>S</option><option selected>M</option><option>L</option><option>XL</option><option>2XL</option><option>3XL</option></select></div>
+        </div>
+
+        <div class="fstep" data-step="2">
+          <h3>Bila anda boleh membantu?</h3><p>Pilih hari yang biasanya anda lapang.</p>
+          <div class="days" id="days"><button type="button" class="day">Isn</button><button type="button" class="day">Sel</button><button type="button" class="day">Rab</button><button type="button" class="day">Kha</button><button type="button" class="day">Jum</button><button type="button" class="day on">Sab</button><button type="button" class="day on">Ahd</button></div>
+          <div class="field" style="margin-top:18px"><label for="kekerapan">Kekerapan</label>
+            <select id="kekerapan" name="kekerapan"><option>Sekali-sekala (ikut program)</option><option selected>1–2 kali sebulan</option><option>Setiap minggu</option><option>Panggilan kecemasan / bencana sahaja</option></select></div>
+          <div class="field"><label for="catatan">Kenapa anda ingin menyertai? (pilihan)</label><textarea id="catatan" name="catatan" rows="3" placeholder="Kongsi sedikit tentang diri anda…"></textarea></div>
+        </div>
+
+        <div class="fstep" data-step="3">
+          <h3>Semak maklumat</h3><p>Pastikan semua maklumat betul sebelum dihantar.</p>
+          <div class="review" id="review"></div>
+          <label class="consent" style="margin-top:16px"><input type="checkbox" id="pdpa"> Saya bersetuju data saya digunakan oleh YAMCS untuk tujuan pengurusan sukarelawan selaras dengan PDPA 2010.</label>
+          <label class="consent"><input type="checkbox" id="wa" checked> Masukkan saya ke kumpulan WhatsApp makluman aktiviti.</label>
+          <div class="chips-err" id="pdpaErr">Sila tandakan persetujuan PDPA.</div>
+        </div>
+
+        <div class="form-nav" id="formNav">
+          <button type="button" class="btn btn-outline" id="back" style="visibility:hidden">← Kembali</button>
+          <button type="button" class="btn btn-green" id="fwd">Seterusnya →</button>
+        </div>
+      </form>
+      <div class="success" id="success">
+        <div class="tick">✓</div>
+        <h3 style="font-size:1.5rem">Jazakallahu khairan!</h3>
+        <p style="color:var(--muted)">Pendaftaran anda telah diterima. ID sukarelawan anda:</p>
+        <div class="vid" id="vid">YAMCS-0000</div>
+        <p style="color:var(--muted);font-size:.88rem">Pasukan Latihan Relawan akan menghubungi anda dalam 3 hari bekerja.</p>
+        <button class="btn btn-outline" style="margin-top:18px" id="again">Daftar orang lain</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section id="aktiviti">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow">Aktiviti Akan Datang</span><h2 class="title">Sertai program terdekat</h2><p class="lead">Contoh paparan kalendar aktiviti (data demo — akan disambung ke sistem pengurusan sebenar).</p></div>
+    </div>
+    <div class="ev-grid">
+      <div class="ev reveal"><div class="date"><b>10</b><small>Jan</small></div><div><h4>Kempen Derma Darah Komuniti</h4><p>📍 Shah Alam · 9 pagi – 3 petang</p><div class="slots">18/30 slot relawan diisi<div class="bar"><i style="--w:60%"></i></div></div><button data-vol="Derma Darah">Daftar sebagai relawan →</button></div></div>
+      <div class="ev reveal"><div class="date"><b>17</b><small>Jan</small></div><div><h4>Latihan Asas Relawan & Pertolongan Cemas</h4><p>📍 Pejabat YAMCS, Seksyen 13 · 8.30 pagi</p><div class="slots">32/40 slot diisi<div class="bar"><i style="--w:80%"></i></div></div><button data-vol="Relief Bencana">Daftar sebagai relawan →</button></div></div>
+      <div class="ev reveal"><div class="date"><b>24</b><small>Jan</small></div><div><h4>Ziarah Mahabbah & Agihan Bakul Makanan</h4><p>📍 Kuala Langat · 9 pagi</p><div class="slots">9/25 slot diisi<div class="bar"><i style="--w:36%"></i></div></div><button data-vol="Ziarah Mahabbah">Daftar sebagai relawan →</button></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="galeri">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><span class="eyebrow">Galeri & Pengiktirafan</span><h2 class="title">Detik di lapangan</h2></div></div>
+    <div class="gallery" id="gallery">
+      <figure><img src="img/w4l-2.jpg" alt="" loading="lazy"><figcaption>Water4Life — penggalian telaga tiub, Bangladesh</figcaption></figure>
+      <figure><img src="img/anugerah-1.jpg" alt="" loading="lazy"><figcaption>Hari Penderma Darah Sedunia 2023 — peringkat kebangsaan</figcaption></figure>
+      <figure><img src="img/quran-3.jpg" alt="" loading="lazy"><figcaption>Infaq Al-Quran — penyerahan naskhah</figcaption></figure>
+      <figure><img src="img/outreach-4.jpg" alt="" loading="lazy"><figcaption>Ziarah Mahabbah — Selatan Myanmar 2025</figcaption></figure>
+      <figure><img src="img/anugerah-6.jpg" alt="" loading="lazy"><figcaption>Anugerah Pelaksana Derma Darah Terbaik 2023/2025</figcaption></figure>
+      <figure><img src="img/qurban-1.jpg" alt="" loading="lazy"><figcaption>Qurban & Aqiqah 1446H — Uganda</figcaption></figure>
+      <figure><img src="img/w4l-6.jpg" alt="" loading="lazy"><figcaption>Telaga siap digunakan — kem pelarian</figcaption></figure>
+      <figure><img src="img/anugerah-8.jpg" alt="" loading="lazy"><figcaption>Mesyuarat Agung Perwakilan Dwi Tahunan ke-13</figcaption></figure>
+      <figure><img src="img/outreach-2.jpg" alt="" loading="lazy"><figcaption>Program komuniti di perkampungan</figcaption></figure>
+      <figure><img src="img/anugerah-2.jpg" alt="" loading="lazy"><figcaption>Kecemerlangan Penganjur Kempen Derma Darah</figcaption></figure>
+      <figure><img src="img/w4l-1.jpg" alt="" loading="lazy"><figcaption>Tapak telaga baharu — Water4Life</figcaption></figure>
+      <figure><img src="img/hero-pejabat.jpg" alt="" loading="lazy"><figcaption>Barisan relawan di pejabat Shah Alam</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- LEADERSHIP -->
+<section id="kepimpinan">
+  <div class="wrap">
+    <div class="lead-grid">
+      <div class="chair reveal"><img src="img/pengerusi.jpg" alt="Haji Mohd Nizam bin Idris, Pengerusi"></div>
+      <div class="msg-box reveal">
+        <span class="eyebrow">Bicara Pengerusi</span>
+        <blockquote>Kerja kebajikan bukan hanya menghulurkan bantuan, tetapi membina jaringan kasih sayang, memupuk solidariti dan meneguhkan masyarakat.</blockquote>
+        <p>Seiring cabaran semasa, kami akan terus memperkukuh strategi, memanfaatkan teknologi digital dan memperluas kerjasama agar lebih ramai dapat menikmati manfaatnya. <i>“Maka berlumba-lumbalah kamu dalam kebaikan.”</i> (Surah al-Maidah: 48)</p>
+        <div class="sign"><b>Haji Mohd Nizam bin Idris</b><small>Pengerusi · Sesi 2025/2027</small></div>
+      </div>
+    </div>
+    <div class="committee reveal">
+      <div class="member"><div class="av">AM</div><b>Azri B. Mohamad Arish</b><small>Timb. Pengerusi</small></div>
+      <div class="member"><div class="av" style="background:#c9a400">AH</div><b>Azraee B. Harun</b><small>Naib Pengerusi 1</small></div>
+      <div class="member"><div class="av" style="background:var(--red)">NH</div><b>Hjh. Noor Hanim Bt. Ismail</b><small>Naib Pengerusi 2</small></div>
+      <div class="member"><div class="av">AR</div><b>Hj. Abd. Rahman B. Sadikin</b><small>Naib Pengerusi 3</small></div>
+      <div class="member"><div class="av" style="background:#c9a400">SH</div><b>Sa'idah Bt. Hairan</b><small>Setiausaha</small></div>
+      <div class="member"><div class="av" style="background:var(--red)">ZO</div><b>Hj. Zamri B. Omar</b><small>Bendahari</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="soalan" style="background:#fff">
+  <div class="wrap faq-grid">
+    <div class="reveal"><span class="eyebrow">Soalan Lazim</span><h2 class="title">Ada soalan?</h2><p class="lead">Tidak jumpa jawapan? WhatsApp kami di 010-514 6790.</p><a href="#hubungi" class="btn btn-green" style="margin-top:22px">Hubungi Kami</a></div>
+    <div class="reveal" id="faq">
+      <div class="acc-item"><button class="acc-q">Adakah YAMCS organisasi berdaftar?<i>+</i></button><div class="acc-a"><p>Ya. YAMCS ialah cawangan Yayasan Amal Malaysia, NGO yang didaftarkan dengan Jabatan Pendaftar Pertubuhan Malaysia pada 30 Mei 2001. No. pendaftaran cawangan: PPM-014-30052001-000004.</p></div></div>
+      <div class="acc-item"><button class="acc-q">Siapa boleh menjadi sukarelawan?<i>+</i></button><div class="acc-a"><p>Sesiapa sahaja yang berumur 18 tahun ke atas (atau dengan kebenaran penjaga) dan bersedia menghayati nilai teras Amal. Tiada pengalaman diperlukan — latihan disediakan.</p></div></div>
+      <div class="acc-item"><button class="acc-q">Bagaimana saya tahu qurban/telaga saya telah dilaksanakan?<i>+</i></button><div class="acc-a"><p>Nama penderma dipaparkan pada banner di lokasi pelaksanaan dan laporan bergambar dikongsi kepada penderma serta di media sosial rasmi.</p></div></div>
+      <div class="acc-item"><button class="acc-q">Bolehkah saya bayar qurban secara ansuran?<i>+</i></button><div class="acc-a"><p>Boleh — serendah RM50 sebulan, maksimum 6 bayaran (berdasarkan kempen Qurban & Aqiqah 2025).</p></div></div>
+      <div class="acc-item"><button class="acc-q">Bagaimana menempah perkhidmatan ambulans?<i>+</i></button><div class="acc-a"><p>Hubungi hotline 010-514 6790 atau 03-5524 2100. Perkhidmatan termasuk rumah ke hospital/klinik, temujanji doktor, pindahan antara hospital dan standby majlis/sukan.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="hubungi">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <span class="eyebrow">Hubungi Kami</span>
+      <h2 class="title">Mari berbual</h2>
+      <div class="c-item"><div class="ic">📍</div><div><small>Alamat</small><div>No. 7C, Tingkat 3, Blok 1, Pusat Perniagaan Worldwide, Jalan Tinju 13/50, Seksyen 13, 40100 Shah Alam, Selangor</div></div></div>
+      <div class="c-item"><div class="ic">📞</div><div><small>Telefon</small><div><a href="tel:+60355242100">03-5524 2100</a> · <a href="tel:+60105146790">010-514 6790</a></div></div></div>
+      <div class="c-item"><div class="ic">✉️</div><div><small>E-mel</small><div><a href="mailto:yamcs2024@gmail.com">yamcs2024@gmail.com</a></div></div></div>
+      <div class="c-item"><div class="ic">🏦</div><div><small>Akaun Derma</small><div>Maybank 5621 0622 2825</div></div></div>
+      <div class="socials">
+        <a href="https://www.facebook.com/yayasanamalselangor" target="_blank" rel="noopener" aria-label="Facebook">FB</a>
+        <a href="https://www.tiktok.com/@officialyamselangor" target="_blank" rel="noopener" aria-label="TikTok">TT</a>
+        <a href="https://www.youtube.com/@YAMSelangor" target="_blank" rel="noopener" aria-label="YouTube">YT</a>
+        <a href="https://wa.me/60105146790" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a>
+      </div>
+    </div>
+    <div class="map reveal">
+      <iframe title="Peta lokasi pejabat YAMCS" loading="lazy" src="https://maps.google.com/maps?q=Pusat%20Perniagaan%20Worldwide%20Jalan%20Tinju%2013%2F50%20Seksyen%2013%20Shah%20Alam&z=16&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© 2026 <b>Yayasan Amal Malaysia Cawangan Selangor</b> · PPM-014-30052001-000004</span><span>Berkhidmat Untuk Kemanusiaan, Beramal Kerana Allah</span></div></footer>
+
+<a class="wa" href="https://wa.me/60105146790?text=Assalamualaikum%20YAMCS%2C%20saya%20ingin%20bertanya%20tentang%20" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.2c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.1c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.3 1.3-4-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7C5.4 9.8 10.2 5 16 5s10.6 4.8 10.6 10.6S21.8 26.1 16 26.1zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>
+<button class="totop" id="totop" aria-label="Ke atas">↑</button>
+<div class="lightbox" id="lb"><button class="lb-btn lb-close" id="lbClose" aria-label="Tutup">×</button><button class="lb-btn lb-prev" id="lbPrev" aria-label="Sebelum">‹</button><img id="lbImg" alt=""><p id="lbCap"></p><button class="lb-btn lb-next" id="lbNext" aria-label="Seterusnya">›</button></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2400)};
+
+/* header, progress, back-to-top, active link */
+const secs=$$('section[id]');
+addEventListener('scroll',()=>{
+  const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
+  $('#progress').style.width=(y/h*100)+'%';
+  $('header').classList.toggle('scrolled',y>20);
+  $('#totop').classList.toggle('show',y>800);
+  let cur='';secs.forEach(s=>{if(y>=s.offsetTop-120)cur=s.id});
+  $$('.menu a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+},{passive:true});
+$('#totop').onclick=()=>scrollTo({top:0});
+$('#burger').onclick=()=>{$('#burger').classList.toggle('open');$('#menu').classList.toggle('open')};
+$$('.menu a').forEach(a=>a.onclick=()=>{$('#burger').classList.remove('open');$('#menu').classList.remove('open')});
+
+/* CAROUSEL */
+(()=>{
+  const track=$('#slides'),slides=$$('.slide'),dots=$('#dots'),hero=$('.hero'),DUR=6000;let i=0,timer;
+  hero.style.setProperty('--dur',DUR+'ms');
+  slides.forEach((_,k)=>{const d=document.createElement('button');d.className='dot';d.setAttribute('aria-label','Slaid '+(k+1));d.innerHTML='<i></i>';d.onclick=()=>go(k);dots.appendChild(d)});
+  function go(n){
+    i=(n+slides.length)%slides.length;
+    track.style.transform=`translateX(-${i*100}%)`;
+    slides.forEach((s,k)=>s.classList.toggle('active',k===i));
+    $$('.dot').forEach((d,k)=>{d.classList.remove('active');void d.offsetWidth;if(k===i)d.classList.add('active')});
+    $('#ctr').textContent=String(i+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
+    restart();
+  }
+  function restart(){clearTimeout(timer);if(!hero.classList.contains('paused'))timer=setTimeout(()=>go(i+1),DUR)}
+  $('#next').onclick=()=>go(i+1);$('#prev').onclick=()=>go(i-1);
+  hero.addEventListener('mouseenter',()=>{hero.classList.add('paused');clearTimeout(timer)});
+  hero.addEventListener('mouseleave',()=>{hero.classList.remove('paused');go(i)});
+  addEventListener('keydown',e=>{if($('#lb').classList.contains('open'))return;const r=hero.getBoundingClientRect();if(r.bottom<0)return;if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1)});
+  let sx=0;hero.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+  hero.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)go(i+(dx<0?1:-1))});
+  document.addEventListener('visibilitychange',()=>document.hidden?clearTimeout(timer):restart());
+  go(0);
+})();
+
+/* reveal + counters */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');
+  e.target.querySelectorAll('[data-count]').forEach(el=>{const end=+el.dataset.count,t0=performance.now();
+    const step=t=>{const p=Math.min((t-t0)/1600,1),v=Math.round(end*(1-Math.pow(1-p,3)));el.textContent=v.toLocaleString('en-MY');if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
+  if(e.target.id==='impak'||e.target.closest('#impak'))drawBars();
+  io.unobserve(e.target)}),{threshold:.15});
+$$('.reveal').forEach(el=>io.observe(el));
+
+/* about tabs */
+$$('.tabs button').forEach(b=>b.onclick=()=>{$$('.tabs button').forEach(x=>x.classList.remove('active'));b.classList.add('active');$$('.tab-panel').forEach(p=>p.classList.toggle('active',p.id==='tab-'+b.dataset.tab))});
+
+/* program filter */
+$$('#filters button').forEach(b=>b.onclick=()=>{$$('#filters button').forEach(x=>x.classList.remove('active'));b.classList.add('active');const f=b.dataset.f;
+  $$('.prog').forEach(p=>p.classList.toggle('hide',f!=='all'&&!p.dataset.cat.includes(f)))});
+
+/* DONATION CALCULATOR — harga berdasarkan poster kempen 2025 */
+const PROG={
+  'quran':{n:'Infaq Al-Quran',p:30,u:'naskhah',ref:'SumbanganQuran',imp:q=>`${q} naskhah Al-Quran akan dibaca di Afrika & Asia — pahala jariah berterusan.`},
+  'telaga':{n:'Telaga Tiub (1 lot)',p:150,u:'lot',ref:'SumbanganTelaga',imp:q=>q>=10?`Cukup untuk ${Math.floor(q/10)} telaga penuh — air bersih untuk satu kampung!`:`${q} lot daripada 10 lot untuk sebuah telaga (RM1,500).`},
+  'telaga-full':{n:'Telaga Penuh',p:1500,u:'telaga',ref:'SumbanganTelaga',imp:q=>`${q} telaga tiub lengkap dengan banner nama penderma di lokasi.`},
+  'lembu-ug':{n:'Qurban Lembu Uganda',p:380,u:'bahagian',ref:'Qurban',imp:q=>`${q} bahagian lembu (1/7) di Uganda & Benua Afrika.`},
+  'lembu-kh':{n:'Qurban Lembu Kemboja',p:450,u:'bahagian',ref:'Qurban',imp:q=>`${q} bahagian lembu (1/7) di Kemboja.`},
+  'kambing':{n:'Kambing Uganda',p:490,u:'ekor',ref:'Qurban',imp:q=>`${q} ekor kambing qurban/aqiqah di Uganda.`},
+  'solar':{n:'Lampu Jalan Solar',p:30,u:'unit',ref:'SumbanganSolar',imp:q=>`${q} sumbangan lampu jalan solar untuk menerangi komuniti.`},
+  'am':{n:'Sumbangan Am',p:0,u:'',ref:'SumbanganAm',imp:()=>`Disalurkan ke program paling memerlukan, termasuk Dapur Rakyat & Amal Ambulan.`}
+};
+let cur='quran';
+const opts=$('#opts');
+Object.entries(PROG).forEach(([k,v])=>{const b=document.createElement('button');b.className='opt';b.dataset.k=k;b.innerHTML=`<b>${v.n}</b><small>${v.p?'RM'+v.p.toLocaleString()+' / '+v.u:'Jumlah sendiri'}</small>`;b.onclick=()=>pick(k);opts.appendChild(b)});
+function pick(k){cur=k;$$('.opt').forEach(o=>o.classList.toggle('active',o.dataset.k===k));const am=k==='am';$('#qtyWrap').style.display=am?'none':'';$('#customWrap').style.display=am?'block':'none';$('#bank').classList.remove('show');calc()}
+function calc(){const v=PROG[cur];let q=Math.max(1,parseInt($('#qty').value)||1);$('#qty').value=q;
+  const tot=cur==='am'?Math.max(0,+$('#custom').value||0):v.p*q;
+  $('#total').textContent='RM'+tot.toLocaleString('en-MY');$('#impact').textContent='🌱 '+v.imp(q);$('#ref').textContent=v.ref;
+  $('#waReceipt').href='https://wa.me/60105146790?text='+encodeURIComponent(`Assalamualaikum YAMCS. Saya telah membuat sumbangan ${v.n}${cur!=='am'?' x'+q:''} berjumlah RM${tot} (Rujukan: ${v.ref}). Resit dilampirkan.`)}
+$('#plus').onclick=()=>{$('#qty').value=+$('#qty').value+1;calc()};
+$('#minus').onclick=()=>{$('#qty').value=Math.max(1,+$('#qty').value-1);calc()};
+$('#qty').oninput=calc;$('#custom').oninput=calc;
+$('#donBtn').onclick=()=>{$('#bank').classList.add('show');$('#bank').scrollIntoView({behavior:'smooth',block:'nearest'})};
+const copy=(t,m)=>{navigator.clipboard?.writeText(t).then(()=>toast(m),()=>toast(t))};
+$('#copyAcc').onclick=()=>copy('562106222825','No. akaun disalin ✓');
+$('#copyRef').onclick=()=>copy($('#ref').textContent,'Rujukan disalin ✓');
+document.addEventListener('click',e=>{const p=e.target.closest('[data-pick]');if(p){e.preventDefault();pick(p.dataset.pick);$('#derma').scrollIntoView({behavior:'smooth'})}});
+pick('quran');
+
+/* IMPACT BARS — data Laporan 2024 & 2025 */
+const DATA={'2024':{q:46,t:9,a:557},'2025':{q:44,t:8,a:686},'all':{q:90,t:17,a:1243}};
+let year='2025',barsDrawn=false;
+function drawBars(){barsDrawn=true;const d=DATA[year],rows=[['Al-Quran diinfaqkan',d.a,'naskhah',1300],['Haiwan qurban & aqiqah',d.q,'ekor',100],['Telaga tiub dibina',d.t,'unit',20]];
+  $('#bars').innerHTML=rows.map(r=>`<div class="bar-row"><div class="meta"><span>${r[0]}</span><b>${r[1].toLocaleString()} ${r[2]}</b></div><div class="bar"><i data-w="${r[1]/r[3]*100}"></i></div></div>`).join('');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>$$('#bars i').forEach(i=>i.style.width=i.dataset.w+'%')))}
+$$('.year-switch button').forEach(b=>b.onclick=()=>{$$('.year-switch button').forEach(x=>x.classList.remove('active'));b.classList.add('active');year=b.dataset.y;drawBars()});
+
+/* VOLUNTEER FORM */
+(()=>{
+  let step=0;const steps=$$('.fstep'),N=steps.length;
+  $$('#chipsMinat .chip').forEach(c=>c.onclick=()=>{c.classList.toggle('on');$('#minatErr').style.display='none'});
+  $$('#days .day').forEach(d=>d.onclick=()=>d.classList.toggle('on'));
+  $('#ic').addEventListener('input',e=>{let v=e.target.value.replace(/\D/g,'').slice(0,12);if(v.length>8)v=v.slice(0,6)+'-'+v.slice(6,8)+'-'+v.slice(8);else if(v.length>6)v=v.slice(0,6)+'-'+v.slice(6);e.target.value=v});
+  const rules={nama:v=>v.trim().length>=3,ic:v=>/^\d{6}-\d{2}-\d{4}$/.test(v),tel:v=>/^(\+?6?0)1\d[\s-]?\d{3,4}[\s-]?\d{4}$/.test(v.replace(/\s/g,''))||/^0\d{1,2}-?\d{7,8}$/.test(v.replace(/\s/g,'')),emel:v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v),daerah:v=>!!v};
+  Object.keys(rules).forEach(k=>$('#'+k).addEventListener('input',()=>$('#'+k).closest('.field').classList.remove('err')));
+  function valid(){
+    if(step===0){let ok=true;Object.entries(rules).forEach(([k,f])=>{const bad=!f($('#'+k).value);$('#'+k).closest('.field').classList.toggle('err',bad);if(bad)ok=false});return ok}
+    if(step===1){const ok=$$('#chipsMinat .chip.on').length>0;$('#minatErr').style.display=ok?'none':'block';return ok}
+    if(step===3){const ok=$('#pdpa').checked;$('#pdpaErr').style.display=ok?'none':'block';return ok}
+    return true}
+  function data(){return{Nama:$('#nama').value,'No. MyKad':$('#ic').value.replace(/\d{4}$/,'****'),Telefon:$('#tel').value,'E-mel':$('#emel').value,Daerah:$('#daerah').value,
+    Bidang:$$('#chipsMinat .chip.on').map(c=>c.textContent).join(', '),Kemahiran:$('#kemahiran').value||'—','Saiz baju':$('#saiz').value,
+    Hari:$$('#days .day.on').map(d=>d.textContent).join(', ')||'Fleksibel',Kekerapan:$('#kekerapan').value}}
+  function show(){
+    steps.forEach((s,k)=>s.classList.toggle('active',k===step));
+    $$('.step').forEach((s,k)=>{s.classList.toggle('done',k<step);s.classList.toggle('cur',k===step)});
+    $('#back').style.visibility=step?'visible':'hidden';
+    $('#fwd').textContent=step===N-1?'Hantar Pendaftaran ✓':'Seterusnya →';
+    if(step===N-1)$('#review').innerHTML=Object.entries(data()).map(([k,v])=>`<div><span>${k}</span><b>${v.replace(/</g,'&lt;')}</b></div>`).join('');
+  }
+  $('#fwd').onclick=()=>{if(!valid())return;if(step<N-1){step++;show();$('#formCard').scrollIntoView({behavior:'smooth',block:'start'})}else submit()};
+  $('#back').onclick=()=>{step--;show()};
+  function submit(){
+    const list=JSON.parse(localStorage.getItem('yamcs_vol')||'[]');
+    const id='YAMCS-'+new Date().getFullYear().toString().slice(2)+String(Math.floor(1000+Math.random()*9000));
+    list.push({id,...data(),t:new Date().toISOString()});localStorage.setItem('yamcs_vol',JSON.stringify(list));
+    $('#volForm').style.display='none';$('#steps').style.display='none';$('#vid').textContent=id;$('#success').classList.add('active');
+    const cf=$('#confetti'),cols=['#f5c400','#1d6a34','#c8102e','#d6c24a'];cf.innerHTML='';
+    for(let k=0;k<70;k++){const i=document.createElement('i');i.style.left=Math.random()*100+'%';i.style.background=cols[k%4];i.style.animationDelay=Math.random()*.6+'s';i.style.animationDuration=1.6+Math.random()*1.4+'s';cf.appendChild(i)}
+  }
+  $('#again').onclick=()=>{$('#volForm').reset();$$('#chipsMinat .chip').forEach(c=>c.classList.remove('on'));step=0;$('#volForm').style.display='';$('#steps').style.display='';$('#success').classList.remove('active');$('#confetti').innerHTML='';show()};
+  // pre-select interest from program/event buttons
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-vol]');if(!b)return;const name=b.dataset.vol;
+    $$('#chipsMinat .chip').forEach(c=>{if(c.textContent===name)c.classList.add('on')});
+    $('#sukarelawan').scrollIntoView({behavior:'smooth'});toast('Bidang “'+name+'” dipilih untuk anda')});
+  show();
+})();
+
+/* GALLERY LIGHTBOX */
+(()=>{const figs=$$('#gallery figure');let k=0;
+  const open=n=>{k=(n+figs.length)%figs.length;$('#lbImg').src=figs[k].querySelector('img').src;$('#lbCap').textContent=figs[k].querySelector('figcaption').textContent;$('#lb').classList.add('open')};
+  figs.forEach((f,n)=>f.onclick=()=>open(n));
+  $('#lbClose').onclick=()=>$('#lb').classList.remove('open');
+  $('#lbPrev').onclick=()=>open(k-1);$('#lbNext').onclick=()=>open(k+1);
+  $('#lb').onclick=e=>{if(e.target.id==='lb')$('#lb').classList.remove('open')};
+  addEventListener('keydown',e=>{if(!$('#lb').classList.contains('open'))return;if(e.key==='Escape')$('#lb').classList.remove('open');if(e.key==='ArrowRight')open(k+1);if(e.key==='ArrowLeft')open(k-1)});
+})();
+
+/* FAQ accordion */
+$$('.acc-q').forEach(q=>q.onclick=()=>{const it=q.parentElement,a=it.querySelector('.acc-a'),open=it.classList.contains('open');
+  $$('.acc-item').forEach(x=>{x.classList.remove('open');x.querySelector('.acc-a').style.maxHeight=0});
+  if(!open){it.classList.add('open');a.style.maxHeight=a.scrollHeight+'px'}});
+</script>
+</body>
+</html>
