@@ -1,0 +1,12 @@
+# Python virtual environment
+hexstrike_env/
+venv/
+.venv/
+
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+
+# Runtime logs
+hexstrike.log
+*.log
